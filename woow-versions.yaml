@@ -1042,15 +1042,18 @@ products:
       min_version: "0.3.28"      # 0.3.27 會建立「Omnigent 連線設定」對話，負責人 10-27 否決（HA 0.15.14 撤回、PaaS 1347 作廢）
       hard_rules: [min_version]
     target:
-      version: "0.3.29"
-      since: "2026-10-28"
+      version: "0.3.42"
+      since: "2026-11-27"
       artifacts:
-        tgz: "sha256:e5bba36758870c913c773702d52d0160e3a11fa9d82eeee19c5ca51c048ec9e7"   # release asset ＝ SHA256SUMS ＝ API digest
+        tgz: "sha256:7ffa8983e3bb2d9790f3122fd53db3e7adca4e24aed33f37aa4cc86bbeea5bb5"   # release asset ＝ SHA256SUMS ＝ 匿名下載
       identity:
-        tag_commit: "b5fcbe8a315c9d635977848fde249447c9bf0a42"   # v0.3.29 指到的 commit（＝PR #17 的 merge，也是 main HEAD）
-        ui_patch_sha256: "c5a1b94aa6547259365f2f4f49867e55722a5aef0b8e53a66f6b2b337b89d03b"
-      verified: "2026-10-29 alignment_audit.py：release tgz sha256 ＝ root／HA Dockerfile 釘值"
+        tag_commit: "7b56ad586711e6a707c6c3f36ff5dc5fef2790a4"   # v0.3.42 指到 PR #39 的 head（main 是同一棵樹的 squash 提交 8d12b054）
+        ui_patch_sha256: "8d55d6824307023eed5ead7fa89080650d3981fae1746378db9a400fab8a9632"   # combined adapter（配對 Agent Connect 0.1.27）
+      verified: "2026-11-27 verify_release_assets.py：v0.3.42 tgz 匿名下載 sha256 ＝ SHA256SUMS ＝ root／HA／原生 v0.2.16 釘值；HA 0.15.28 與 root acb93c9 已出貨"
     known_versions:
+      - version: "0.3.29"          # 前一個目標（10-28）
+        artifacts: {tgz: "sha256:e5bba36758870c913c773702d52d0160e3a11fa9d82eeee19c5ca51c048ec9e7"}
+        identity: {tag_commit: "b5fcbe8a315c9d635977848fde249447c9bf0a42", ui_patch_sha256: "c5a1b94aa6547259365f2f4f49867e55722a5aef0b8e53a66f6b2b337b89d03b"}
       - version: "0.3.28"
         artifacts: {tgz: "sha256:1d05349c828b1d2ff40902219036eab67dfb58e203676f56957e5c4b412e3ae4"}
         identity: {tag_commit: "0430d0dbdaaeb6c644d75e5cd80b5412a7efb3f0"}
@@ -1078,12 +1081,13 @@ products:
           - {id: root-version, label: root 映像內的外掛版本（Dockerfile ARG）, repo: "github:WOOWTECH/Woow_k3s_pi_agent_package", file: Dockerfile, kind: dockerfile_arg, name: PI_OMNIGENT_VERSION, compare: version}
           - {id: root-tgz, label: root 映像內的外掛 tgz sha256, repo: "github:WOOWTECH/Woow_k3s_pi_agent_package", file: Dockerfile, kind: dockerfile_arg, name: PI_OMNIGENT_SHA256, parse: digest, compare: artifacts.tgz}
           - {id: root-ui-patch, label: root 映像的合併 UI 補丁 sha256, repo: "github:WOOWTECH/Woow_k3s_pi_agent_package", file: Dockerfile, kind: dockerfile_arg, name: PI_OMNIGENT_UI_SHA256, compare: identity.ui_patch_sha256}
-          - {id: paas-contract, label: PaaS 契約的外掛版本, file: pi-agent/tests/managed-web-contract.json, kind: json, path: omnigentVersion, compare: version}
+          # Agent Connect 0.1.23 起 PaaS 不再帶 managed web client，契約改為 agent-connect-contract.json（paas-odoo-ci #804）
+          - {id: paas-contract, label: PaaS 契約的外掛版本, file: pi-agent/tests/agent-connect-contract.json, kind: json, path: omnigentVersion, compare: version}
         package_version: []
         fanout: {enabled: false, reason: "PaaS 要經 root 映像 → paas-odoo-ci → /approve → chart → seed，人工接力（見 pi-agent-image-chain）"}
     exceptions: []
     notes:
-      - "管版號與 hash 的單一來源：本項 target。root／paas-odoo-ci 的 PI_OMNIGENT_*、HA 的 cli-runtime/versions.json 與 managed-web-contract.json 都只是消費端；alignment_audit.py 的 UP 常數改讀這裡。"
+      - "管版號與 hash 的單一來源：本項 target。root／paas-odoo-ci 的 PI_OMNIGENT_*、HA 的 cli-runtime/versions.json 與 PaaS 的 agent-connect-contract.json 都只是消費端；alignment_audit.py 的 UP 常數改讀這裡。"
       - "alignment_audit.py 檢查『release asset 與 SHA256SUMS 一致、tag tree 等於檔案』仍留在 plugin repo 的 release workflow（見 ultrareview 建議）。"
 
   omnigent-cli:
@@ -1142,6 +1146,8 @@ products:
         chart_app_version: "20261101.0017"   # chart 0.1.20 的 appVersion 停在 0017：2318 沒動 workload 範本，不另發 chart 版（平台 seed #2119 的決定）
       verified: "2026-11-02：建置 34670（paas-odoo-ci main bc2cf79b，補丁 --strict 套用、行為測試 14 項含兩個真 Pi 測試）→ 核可單 #538 → promotion run 34688；JCR 讀回 digest 與候選相同；HA 測試機 elmohome 的 Pi add-on 0.15.21（同一支補丁）實測探針 env 金鑰 0→402／內建＋env 金鑰 0→17／無假 No/models"
     known_versions:
+      - version: "0.3.25"          # root acb93c9（Agent Connect 0.1.27／Omnigent 0.3.42）：root CI 45986606854 雙架構驗收、publisher 45992950403 發布 main／latest；paas-odoo-ci #804 釘此 index，PaaS 映像尚未建置
+        index_digest: "sha256:b6b765c05e9250d9156fbd9e8765a08307b220375ad86c1f6fd746a8723b23a7"
       - version: "0.3.23"          # 正式站現行（平台 .287：chart 0.1.19、映像 1101）；6 台 Pi 租戶都跑它，.288 上線後由 03 線第 6 輪升到 2318
         index_digest: "sha256:4039b4d22a255648c98bb9dc2e8a59c70a2cdb408993d969686beeff94342135"
         artifacts: {paas_image: "sha256:6144c9ffb7cd5f02671c2ba3ba8a2956d254945c04f4d5377d087ffe36cf0f14"}
