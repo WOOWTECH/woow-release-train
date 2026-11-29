@@ -1042,16 +1042,19 @@ products:
       min_version: "0.3.28"      # 0.3.27 會建立「Omnigent 連線設定」對話，負責人 10-27 否決（HA 0.15.14 撤回、PaaS 1347 作廢）
       hard_rules: [min_version]
     target:
-      version: "0.3.42"
-      since: "2026-11-27"
+      version: "0.3.43"
+      since: "2026-11-29"
       artifacts:
-        tgz: "sha256:7ffa8983e3bb2d9790f3122fd53db3e7adca4e24aed33f37aa4cc86bbeea5bb5"   # release asset ＝ SHA256SUMS ＝ 匿名下載
+        tgz: "sha256:a6a30b4f1180ab9f4efae91bda63a2d94cda0ee60e2714e8422addef3478e420"   # release asset ＝ SHA256SUMS ＝ 匿名下載 ＝ 本機 git archive＋npm pack 重現
       identity:
-        tag_commit: "7b56ad586711e6a707c6c3f36ff5dc5fef2790a4"   # v0.3.42 指到 PR #39 的 head（main 是同一棵樹的 squash 提交 8d12b054）
-        ui_patch_sha256: "8d55d6824307023eed5ead7fa89080650d3981fae1746378db9a400fab8a9632"   # combined adapter（配對 Agent Connect 0.1.27）
-      verified: "2026-11-27 verify_release_assets.py：v0.3.42 tgz 匿名下載 sha256 ＝ SHA256SUMS ＝ root／HA／原生 v0.2.16 釘值；HA 0.15.28 與 root acb93c9 已出貨"
+        tag_commit: "90a8fb6f21224bfef494fb4db9111016a9340c82"   # v0.3.43 指到 main 上 PR #40 的 squash 提交（樹＝PR head ff7e39e6）
+        ui_patch_sha256: "8d55d6824307023eed5ead7fa89080650d3981fae1746378db9a400fab8a9632"   # combined adapter（配對 Agent Connect 0.1.28；patch 與 0.3.42 相同，只換配對版本）
+      verified: "2026-11-29 v0.3.43 tgz 匿名下載 sha256 ＝ SHA256SUMS ＝ 本機重現值；root 47053b6（Woow_k3s_pi_agent_package #41）已釘 Agent Connect 0.1.28／Omnigent 0.3.43"
     known_versions:
-      - version: "0.3.29"          # 前一個目標（10-28）
+      - version: "0.3.42"          # 前一個目標（11-27，配對 Agent Connect 0.1.27）；ui_patch 與目標相同，不重記
+        artifacts: {tgz: "sha256:7ffa8983e3bb2d9790f3122fd53db3e7adca4e24aed33f37aa4cc86bbeea5bb5"}
+        identity: {tag_commit: "7b56ad586711e6a707c6c3f36ff5dc5fef2790a4"}
+      - version: "0.3.29"          # 10-28 的目標
         artifacts: {tgz: "sha256:e5bba36758870c913c773702d52d0160e3a11fa9d82eeee19c5ca51c048ec9e7"}
         identity: {tag_commit: "b5fcbe8a315c9d635977848fde249447c9bf0a42", ui_patch_sha256: "c5a1b94aa6547259365f2f4f49867e55722a5aef0b8e53a66f6b2b337b89d03b"}
       - version: "0.3.28"
@@ -1146,6 +1149,9 @@ products:
         chart_app_version: "20261101.0017"   # chart 0.1.20 的 appVersion 停在 0017：2318 沒動 workload 範本，不另發 chart 版（平台 seed #2119 的決定）
       verified: "2026-11-02：建置 34670（paas-odoo-ci main bc2cf79b，補丁 --strict 套用、行為測試 14 項含兩個真 Pi 測試）→ 核可單 #538 → promotion run 34688；JCR 讀回 digest 與候選相同；HA 測試機 elmohome 的 Pi add-on 0.15.21（同一支補丁）實測探針 env 金鑰 0→402／內建＋env 金鑰 0→17／無假 No/models"
     known_versions:
+      - version: "0.3.25"          # root 47053b6（Agent Connect 0.1.28／Omnigent 0.3.43，官方 Paseo 0.18.1）：root CI 46204513872 雙架構驗收、publisher 46208249118 發布 main／latest；k3s chart 版號沒動，所以仍標 0.3.25；paas-odoo-ci 釘此 index，PaaS 映像尚未建置
+        index_digest: "sha256:abb75aeb328fcd13ba7ac7a4f15f417f6f4d683234b4b384c09c0e234babfaf8"
+        platforms: {linux/amd64: "sha256:26417ae825ca44c90b97d3b1cd01333d713da1dd940febf2d7e48a431160cf76", linux/arm64: "sha256:b7da544b455b0d328febd51339a38923813f15b5864046a8773e3d5e10eefef1"}
       - version: "0.3.25"          # root acb93c9（Agent Connect 0.1.27／Omnigent 0.3.42）：root CI 45986606854 雙架構驗收、publisher 45992950403 發布 main／latest；paas-odoo-ci #804 釘此 index，PaaS 映像尚未建置
         index_digest: "sha256:b6b765c05e9250d9156fbd9e8765a08307b220375ad86c1f6fd746a8723b23a7"
       - version: "0.3.23"          # 正式站現行（平台 .287：chart 0.1.19、映像 1101）；6 台 Pi 租戶都跑它，.288 上線後由 03 線第 6 輪升到 2318
