@@ -564,6 +564,7 @@ products:
         upstream_commit: "89e64d813bb1c7a11519b3f668f011f7017637d7"    # open-design-v0.24.1
       verified: "2026-11-02：建置 34677（paas-odoo-ci main bc2cf79b）通過核心法務清單（NOTICE 列 56 個 fork commit）、核心與外殼成品驗證、Paseo 離線首次啟用、完整 MCP 容器驗收與 90 項已安裝 SDK（零跳過）；core 與外殼各有一個新 digest；核可單 #539、promotion run 34714（issue_comment 事件沒有產生 run，改用 approval_issue 恢復 dispatch，授權來自使用者的 /approve 留言），crane 讀回 JCR 正式 tag 與候選 digest 相同。core 於 2026-11-02 依原 digest 複製到公開 GHCR 並匿名讀回一致（49 層，source-revision 標籤＝fork w2.11）。外殼 open-design:20261101.2319@sha256:6a7249ce…含外掛 0.2.3；相對 20261029.0033 只多 Pi 模型選單修復。"
     known_versions:
+      - {version: "20261125.0309", platforms: {amd64: "sha256:b14344ab0fb661971f8557f8de1b12429e623ede6b4da6f073f28791b6cdbe08"}}   # HA 0.2.16 起使用；PaaS 暫未換。build 49045、promotion 49059、approval #774；外殼 open-design:20261125.0309@sha256:0ea30d29628980ccdcc5721d09d32e7df8a5ae63afd52f3ccb6738f4edd622a6 已建好未上線
       - {version: "20261029.0033", platforms: {amd64: "sha256:c8cd57f07adaef23b8dddbb22a8b75f97bdf8ca42c8bfbec1b284dc60ee5a4cf"}}   # 上一個目標；HA 0.2.10～0.2.14、PaaS 範本與正式站現用；fork w2.10（與 20261027.1127 同一顆 core，只多一個 tag）
       - {version: "20261026.0712", platforms: {amd64: "sha256:366e337dc7ea192526468de33ad3f2f0ce97be3ffba9b8382a0c1d9ab88b1404"}}   # 上一個目標；woow-od-v0.24.1-w2.5（原生 Paseo 入口、原子 MCP 註冊、手機操作）
       - {version: "20261026.1751", platforms: {amd64: "sha256:14601a0b5c935b09193e7217daf603f2d3dbca2d9a9f3ba6f80d2fe2a406dbe2"}}   # HA 0.2.8～0.2.9；fork w2.7
