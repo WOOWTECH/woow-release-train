@@ -366,12 +366,7 @@ products:
         mirror:
           dest_name: litellm
           digest: index_digest
-    exceptions:
-      - leg: ha
-        what: "ChatGPT Responses 相容修補（Woow_ha_litellm UPSTREAM.md）"
-        reason: "HA 2026-10-13 驗收重現三個 ChatGPT /v1/responses 問題；修補尚未經 PaaS 覆核，base digest 兩邊仍相同"
-        approved_by: "負責人（2026-10-16 第 0 期決定）"
-        expires: "2026-11-15"
+    exceptions: []
 
   # ------------------------------------------------------------------- n8n
   n8n:
