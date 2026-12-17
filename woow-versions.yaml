@@ -545,19 +545,20 @@ products:
       downgrade: allowed
       hard_rules: [digest]          # core digest（HA、PR 測試）與外殼 digest（seed）不符就擋；tag 落後、identity 不符仍只警告。清冊要比 HA／PaaS 先合
     target:
-      version: "20261215.0913"
-      since: "2026-12-15"
+      version: "20261217.0134"
+      aliases: ["20261215.0913"]   # 兩個 tag 共用同一個核心 digest
+      since: "2026-12-17"
       platforms:
         amd64: "sha256:3c74066d3f2d33674a90447eff4a890b10d3b514d6b356b3b6426afe9eb88ee7"
       artifacts:
-        od_shell: "sha256:8d3a2b1eb4ff40cc0b62b61e7e7956129dfea1841f358a754abda2a07ce9e2ff"
-        paseo_plugin: "sha256:50244ae050b2eb4fda265b433ae21279ee4d35bb45c2f0cac8de81e101cc325e"   # opendesign-paseo-plugin 0.3.1
+        od_shell: "sha256:8a35eda80dc205d9643f0535accac6a20afae973d0cf7b07e1a3409cb07ff434"
+        paseo_plugin: "sha256:a98326718b0be7515bd5042bd3d083a5cfa58e0d2c3ba91737740975ced260fa"   # opendesign-paseo-plugin 0.3.2
       identity:
-        build_id: "20261215.0913"
+        build_id: "20261217.0134"
         upstream_version: "0.24.1"
         fork_commit: "359b82a05fad7864c49f7ef8540919a2bf8a70da"    # woow-od-v0.24.1-w2.13
         upstream_commit: "89e64d813bb1c7a11519b3f668f011f7017637d7"
-      verified: "2026-12-15 建置 60138，發版追蹤 paas-odoo-ci #989。依摘要驗證 PaaS 外殼與核心，兩者均通過 BYOK 首次送出、Pi 續聊與 OpenCode 回退。"
+      verified: "2026-12-17 工廠建置 61324，paas-odoo-ci 核可單 #1014，發佈 61466。核心與 20261215.0913 同一 digest，更新 PaaS 外殼與 Agent Connect 0.3.2。"
     known_versions:
       - {version: "20261128.0301", platforms: {amd64: "sha256:4ef7dba422605db62fe55fa38fecbf01f8c4edbd33189bfbc44d9ffb2f4ae3e3"}}   # PaaS 先前使用的核心
       - {version: "20261101.2319", platforms: {amd64: "sha256:a3d1e6ce84774d11e03a31b379be438b5f53fe832ddd4b72d31fc837462bbd62"}}   # 前一個目標
