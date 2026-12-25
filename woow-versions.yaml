@@ -199,11 +199,11 @@ products:
           repo: "gitea:woow-paas/woow-paas-charts"
           path: charts/litellm/files/
           branch: main
-          commit: "13769fc00a9b0e0780b17f61f6d154bca3274999"
+          commit: "d6932b8d60b9717beee0f075ff45e11cf71715a7"
           require_on_main: true
-          files: [sitecustomize.py, woow_chatgpt.py, woow_chatgpt_plugin.py, woow_ui_cookie_hardening.py, woow_body_limit.py, woow_usage_limit.py, woow_reasoning.py, woow_unpriced.py, woow_upstream_errors.py, woow_health_pricing.py]
+          files: [sitecustomize.py, woow_chatgpt.py, woow_chatgpt_plugin.py, woow_ui_cookie_hardening.py, woow_body_limit.py, woow_usage_limit.py, woow_reasoning.py, woow_unpriced.py, woow_upstream_errors.py, woow_health_pricing.py, woow_budget_count.py]
           blobs:   # git blob（git rev-parse <commit>:<path><file>）
-            sitecustomize.py: "670b21162d77fa53caec9fbef25842633572fe0d"
+            sitecustomize.py: "5c0a44838cd5295d16da626be3e60a64134084f7"
             woow_chatgpt.py: "6b6d3abddd0f1354a87eddc7e2cd676da24ca599"
             woow_chatgpt_plugin.py: "6e1877e9490f24cfb7aaeaa00b165905a136c315"
             woow_ui_cookie_hardening.py: "d566d1675ecab0162c95adc3d0153cfee3d09b53"
@@ -213,7 +213,20 @@ products:
             woow_unpriced.py: "6c4477156f400fb2ecb1a3cc96aba51089da7186"
             woow_upstream_errors.py: "77aab32bbd6a41a85ebd3846712a7fa106cb6ec3"
             woow_health_pricing.py: "d75602565b04ca466fd168f6d954b11c47318db3"
+            woow_budget_count.py: "21d5c504dcfea1369d12a2d42613f941e3ee09a4"
         known_commits:
+          - commit: "13769fc00a9b0e0780b17f61f6d154bca3274999"
+            blobs:
+              sitecustomize.py: "670b21162d77fa53caec9fbef25842633572fe0d"
+              woow_chatgpt.py: "6b6d3abddd0f1354a87eddc7e2cd676da24ca599"
+              woow_chatgpt_plugin.py: "6e1877e9490f24cfb7aaeaa00b165905a136c315"
+              woow_ui_cookie_hardening.py: "d566d1675ecab0162c95adc3d0153cfee3d09b53"
+              woow_body_limit.py: "d861175cc9998821c9876d62453b328488723be0"
+              woow_usage_limit.py: "2b162cb0f19632d4d7caa44359b5734eed85e44a"
+              woow_reasoning.py: "ece1f8a5c966a6d8b7a9e0e3c39510952275cc59"
+              woow_unpriced.py: "6c4477156f400fb2ecb1a3cc96aba51089da7186"
+              woow_upstream_errors.py: "77aab32bbd6a41a85ebd3846712a7fa106cb6ec3"
+              woow_health_pricing.py: "d75602565b04ca466fd168f6d954b11c47318db3"
           - commit: "b3e8371487794d8531d1b5c01f11969088cd166d"
             blobs:
               sitecustomize.py: "9fafb94e9ac1f927d79a38d2101aefcb1f4660dc"
