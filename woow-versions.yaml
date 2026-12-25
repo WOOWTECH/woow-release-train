@@ -476,14 +476,20 @@ products:
       upgrade_evidence: required
       hard_rules: []
     target:
-      version: "0.22.5"
-      since: "2026-10-23"           # 上游 release 2026-10-23T05:28Z；HA add-on 0.1.10 同日發佈
-      index_digest: "sha256:9c5561579f3ffdf333401797094ac3a743738d6c25d40f4331c7bf77b694238d"
+      version: "0.23.6"
+      since: "2026-12-25"
+      index_digest: "sha256:0baca7f8fc79c3cac0b06d3537e8d2e98b5ee1283f2d7d73a763d42cabfa579b"
       platforms:
-        amd64: "sha256:fd822bae0a61bf023450737edbeaeea5fc6460f17cb4ee240a7e67b306ed63fb"
-        arm64: "sha256:41f1cfdd2486b38ca55453a28785910b498ee184e71eed4f2d7ee3f908aa7236"
-      verified: "2026-10-23T22:32Z crane manifest docker.io/nousresearch/hermes-agent:v0.22.5（stable／latest 同 digest；release commit bf0203a7…）"
+        amd64: "sha256:1baa7699ef3578af3292b740558f413459adb486b546192367da782877e7d547"
+        arm64: "sha256:33e18b96ebc6f2ed4b2133dd7765dc760e14f5c2c32240152f64f549dfd82941"
+      verified: "2026-12-25 wvt propose：registry docker.io/nousresearch/hermes-agent:v0.23.6；與 HA hermes/Dockerfile 相同"
     known_versions:
+      - version: "0.22.5"
+        index_digest: "sha256:9c5561579f3ffdf333401797094ac3a743738d6c25d40f4331c7bf77b694238d"
+        platforms:
+          amd64: "sha256:fd822bae0a61bf023450737edbeaeea5fc6460f17cb4ee240a7e67b306ed63fb"
+          arm64: "sha256:41f1cfdd2486b38ca55453a28785910b498ee184e71eed4f2d7ee3f908aa7236"
+        verified: "2026-10-23T22:32Z crane manifest docker.io/nousresearch/hermes-agent:v0.22.5（stable／latest 同 digest；release commit bf0203a7…）"
       - version: "0.21.6"           # PaaS CI 2026-10-11～10-23 的基底（claim tag rc.4-v0.21.6；上游 v0.21.6 tag 現指向 55e192fb…）
         index_digest: "sha256:9774f4f39a9bb8c2f68ce728ed5e99ddbad282163be56764afacf88ed952b784"
         platforms:
