@@ -29,6 +29,13 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+      # git fetch 放在這一步：掃到的才會等於下一步推出去的，推送前不要再 fetch 一次。
+      - name: Scan for secrets before pushing
+        run: |
+          set -euo pipefail
+          git fetch -q --tags --force origin '+refs/heads/main:refs/remotes/origin/main'
+          bash .gitea/secret-scan/scan.sh
+
       - name: Push main and tags to GitHub
         env:
           KEY: ${{ secrets.GH_MIRROR_DEPLOY_KEY }}
@@ -41,7 +48,6 @@ jobs:
           printf '%s\n' "${KEY}" > "${d}/key"
           printf 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl\n' > "${d}/known_hosts"
           export GIT_SSH_COMMAND="ssh -i ${d}/key -o IdentitiesOnly=yes -o UserKnownHostsFile=${d}/known_hosts -o StrictHostKeyChecking=yes"
-          git fetch -q --tags --force origin '+refs/heads/main:refs/remotes/origin/main'
           git rev-parse --verify -q refs/remotes/origin/main >/dev/null || { echo "::error::source has no main; refusing to mirror"; exit 1; }
           git push --prune git@github.com:WOOWTECH/woow-release-train.git '+refs/remotes/origin/main:refs/heads/main' '+refs/tags/*:refs/tags/*'
           echo "mirrored main $(git rev-parse --short refs/remotes/origin/main) to github.com/WOOWTECH/woow-release-train"

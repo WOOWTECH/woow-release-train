@@ -1,0 +1,54 @@
+# 正本在 Gitea 的 woow-paas/gitleaks-scan，要改先改那裡，再用 install.sh 複製過來。
+# 只留「有專用格式」的規則：命中就停止推送，所以不放誤判多的通用規則。
+title = "公開鏡像推送前的密鑰掃描"
+
+[extend]
+useDefault = true
+disabledRules = ["generic-api-key"]
+
+[[rules]]
+id = "url-credential"
+description = "網址裡的密碼或 token"
+regex = '''(?i)\b(?:https?|postgres(?:ql)?|mysql|mongodb(?:\+srv)?|rediss?|amqps?|mqtts?)://[^\s:/@"'`<>{}$]{0,64}:([^\s:/@"'`<>{}$*]{8,200})@'''
+secretGroup = 1
+entropy = 3.0
+keywords = ["://"]
+
+[[rules]]
+id = "hex40-token"
+description = "有鍵名的 40 碼十六進位 token（Gitea access token 的格式）"
+regex = '''(?i)(?:token|password|passwd|_pat)["']?\s*[:=]\s*["']?([0-9a-f]{40})\b'''
+secretGroup = 1
+entropy = 3.0
+keywords = ["token", "password", "passwd", "_pat"]
+
+[[rules]]
+id = "cloudflare-tunnel-token"
+description = "Cloudflare Tunnel token"
+regex = '''\b(eyJhIjoi[A-Za-z0-9+/_\-]{80,}={0,2})'''
+secretGroup = 1
+keywords = ["eyjhijoi"]
+
+[[rules]]
+id = "tailscale-key"
+description = "Tailscale 金鑰"
+regex = '''\b(tskey-(?:auth|api|client|scim|webhook)-[A-Za-z0-9]{8,}-[A-Za-z0-9]{20,})\b'''
+secretGroup = 1
+entropy = 3.5
+keywords = ["tskey-"]
+
+[[rules]]
+id = "ngrok-authtoken"
+description = "ngrok authtoken"
+regex = '''\b(2[A-Za-z0-9]{26}_[A-Za-z0-9]{20,22})\b'''
+secretGroup = 1
+entropy = 4.0
+keywords = ["ngrok", "authtoken"]
+
+[[rules]]
+id = "sk-key"
+description = "sk- 開頭的 API key"
+regex = '''\b(sk-[A-Za-z0-9]{40,64})\b'''
+secretGroup = 1
+entropy = 4.0
+keywords = ["sk-"]
